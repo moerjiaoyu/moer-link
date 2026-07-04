@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+  neko:
+    image: m1k1o/neko:chromium
+    platform: linux/amd64
+    restart: always
+    ports:
+      - "8080:8080"
+      - "52000-52100:52000-52100/udp"
+    environment:
+      - NEKO_PASSWORD=neko_password_123
+      - NEKO_PASSWORD_ADMIN=admin_secure_pass
+      - NEKO_BIND=:8080
+      - NEKO_EPR=:52000-52100
+      - NEKO_ICELITE=true
+    volumes:
+      - neko-shared-downloads:/home/neko/Downloads
+    shm_size: "2gb"
+
+volumes:
+  neko-shared-downloads:
+    driver: local

@@ -1,0 +1,6 @@
+{
+  "name": "Moer-Link",
+  "description": "无需代码配置的虚拟浏览器与浏览器共享桌面程序一键构建、配置与模拟平台。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

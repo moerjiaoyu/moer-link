@@ -1,0 +1,95 @@
+{
+  "name": "Moer-Link",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Moer-Link - One-click deployment for virtual browser sharing",
+  "main": "dist/electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.ts",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron:build": "vite build && esbuild electron/main.ts --bundle --platform=node --format=cjs --packages=external --outfile=dist/electron/main.cjs",
+    "build:win": "ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ npm run electron:build && electron-builder --win --x64",
+    "build:mac-arm": "ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ npm run electron:build && electron-builder --mac --arm64",
+    "build:mac-intel": "ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ npm run electron:build && electron-builder --mac --x64",
+    "build:all": "ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ npm run electron:build && electron-builder --win --mac"
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.1.14",
+    "@vitejs/plugin-react": "^5.0.4",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "openai": "^6.45.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^6.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "@types/react": "^19.0.1",
+    "@types/react-dom": "^19.0.1",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.13.3",
+    "esbuild": "^0.24.3",
+    "typescript": "^5.7.2"
+  },
+  "build": {
+    "appId": "com.moer.link.app",
+    "productName": "Moer-Link",
+    "directories": {
+      "output": "dist/installers"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/preload.js",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "category": "public.app-category.utilities",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
